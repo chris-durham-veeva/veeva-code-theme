@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.4.0
+
+Light:
+- Surfaces swapped: the editor (and Claude Code chat) is the deep orange
+  `#f5c07a`; the explorer and terminal panel are the light tint `#fdf4e8`.
+- Dividers back to Veeva Orange (`#f7981d`).
+- Every syntax color deepened to hold 5:1 on the deep editor, including on the
+  current-line highlight and inside selections. Cursor is Midnight Indigo;
+  find matches are cream boxes; current line is a lighter band.
+
+Dark:
+- Claude Code user messages are Veeva Orange on amber (`#f7981d` on
+  `#2a1c0c`, 7.5:1) instead of teal.
+
 ## 1.3.0
 
 Light variant only.

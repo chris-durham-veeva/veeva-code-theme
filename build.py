@@ -46,10 +46,10 @@ DARK = {
     "added": "#00b6b9",       # Teal Green
     "modified": "#449fd7",    # Sky Blue
     "untracked": "#9eefed",
-    "userBg": "#0c2428",      # Claude Code user messages (input.* colors)
-    "userFg": "#54dddd",
-    "userBorder": "#00b6b9",
-    "userPlaceholder": "#4f9a9c",
+    "userBg": "#2a1c0c",      # Claude Code user messages: Veeva Orange on amber (input.* colors)
+    "userFg": "#f7981d",
+    "userBorder": "#f7981d",
+    "userPlaceholder": "#b8843f",
     "brackets": ["#f7981d", "#93cae5", "#54dddd"],
     "ansi": {"black": "#1b2f54", "red": "#f2555a", "green": "#54dddd", "yellow": "#fdb913",
              "blue": "#449fd7", "magenta": "#c58fd1", "cyan": "#00b6b9", "white": "#bbbbbc",
@@ -60,15 +60,16 @@ DARK = {
 
 LIGHT = {
     "name": "Veeva Code Light", "type": "light", "file": "veeva-code-light-color-theme.json",
-    "bg": "#fdf4e8",          # Veeva Orange, tinted
-    "side": "#f5c07a",        # Explorer / sidebar: deep orange step
+    "bg": "#f5c07a",  # Veeva Orange, deep tint: editor and Claude Code chat
+    "side": "#fdf4e8",  # Veeva Orange, light tint: explorer
     "chrome": "#f9e7d0",      # tab strip
     "title": "#f7981d",       # Veeva Orange title bar
     "titleFg": "#1b2f54",     # 6.0:1 on Veeva Orange
     "titleInactiveFg": "#1b2f54",
     "listHighlight": "#723006",  # filter-match letters; keyword orange is 3.6:1 on the sidebar
-    "panel": "#fdf4e8",       # terminal panel matches the editor
-    "divider": "#db6015",     # Sunset Red section dividers; Veeva Orange vanished against the deep sidebar
+    "panel": "#fdf4e8",  # terminal panel matches the explorer
+    "guide": "#d99a4e",       # indent guides on the deep editor
+    "divider": "#f7981d",  # Veeva Orange section dividers
     "activity": "#1b2f54",    # Midnight Indigo activity bar
     "activityFg": "#ffffff",
     "activityInactive": "#9da6b4",  # Slate Gray, 5.4:1 on indigo
@@ -82,31 +83,31 @@ LIGHT = {
     "hover": "#f3dcbd",
     "border": "#eccfaa",
     "fg": "#1b2f54",          # Midnight Indigo
-    "muted": "#636669",       # Veeva Dark Gray
+    "muted": "#484a4c",  # Veeva Dark Gray, deepened for the deep editor
     "accent": "#f7981d",      # Veeva Orange (surfaces only; 2.0:1 as text)
     "accentFg": "#1b2f54",
-    "cursor": "#db6015",      # Sunset Red
-    "keyword": "#a3480c",     # Veeva Orange, deepened
-    "string": "#7d5600",      # Sunshine Yellow, deepened
-    "number": "#8b3f8f",      # off-brand plum
-    "function": "#156690",    # Twilight Blue, deepened
-    "type": "#006d70",        # Teal Green, deepened
-    "comment": "#53627d",     # Dawn Gray
-    "punct": "#636669",       # Veeva Dark Gray
-    "tag": "#156690",
-    "attr": "#006d70",
-    "decorator": "#156690",
-    "escape": "#a3480c",
-    "lineNo": "#636669",
-    "lineNoActive": "#a3480c",
-    "lineHL": "#f7981d24",
+    "cursor": "#1b2f54",  # orange cursors vanish on the deep editor
+    "keyword": "#783509",  # Veeva Orange, deepened to 5:1 on the deep editor
+    "string": "#634400",  # Sunshine Yellow, deepened
+    "number": "#6e3271",  # off-brand plum
+    "function": "#104e6f",  # Twilight Blue, deepened
+    "type": "#005254",        # Teal Green, deepened
+    "comment": "#3f4a5e",  # Dawn Gray, deepened
+    "punct": "#484a4c",  # Veeva Dark Gray, deepened
+    "tag": "#104e6f",
+    "attr": "#005254",
+    "decorator": "#104e6f",
+    "escape": "#783509",
+    "lineNo": "#484a4c",
+    "lineNoActive": "#783509",
+    "lineHL": "#ffffff33",  # lighter band reads on deep orange
     "selection": "#93cae59c", # Oasis Blue, translucent
-    "selectionHL": "#93cae550",
-    "find": "#fdb91366",
-    "findHL": "#fdb9132e",
-    "error": "#c8202a",       # off-brand red
-    "warning": "#b07800",
-    "info": "#156690",
+    "selectionHL": "#93cae560",
+    "find": "#fdf4e8d9",  # cream match boxes; yellow washes out on orange
+    "findHL": "#fdf4e880",
+    "error": "#91171e",  # off-brand red
+    "warning": "#634400",
+    "info": "#104e6f",
     "added": "#004f51",       # git colors deepened to clear 5:1 on the sidebar
     "modified": "#0f4a6a",
     "untracked": "#004f51",
@@ -117,7 +118,7 @@ LIGHT = {
     "userFg": "#005a5c",
     "userBorder": "#00b6b9",
     "userPlaceholder": "#2a6f70",
-    "brackets": ["#a3480c", "#156690", "#006d70"],
+    "brackets": ["#783509", "#104e6f", "#005254"],
     "ansi": {"black": "#1b2f54", "red": "#c8202a", "green": "#006d70", "yellow": "#7d5600",
              "blue": "#156690", "magenta": "#8b3f8f", "cyan": "#007a7c", "white": "#636669",
              "brightBlack": "#53627d", "brightRed": "#a3480c", "brightGreen": "#007a7c",
@@ -228,9 +229,9 @@ def workbench(p):
         "editor.findMatchBorder": p["warning"],
         "editor.findMatchHighlightBackground": p["findHL"],
         "editor.rangeHighlightBackground": p["findHL"],
-        "editorIndentGuide.background1": p["border"],
+        "editorIndentGuide.background1": p.get("guide", p["border"]),
         "editorIndentGuide.activeBackground1": p["muted"],
-        "editorWhitespace.foreground": p["border"],
+        "editorWhitespace.foreground": p.get("guide", p["border"]),
         "editorRuler.foreground": p["border"],
         "editorBracketMatch.background": p["selectionHL"],
         "editorBracketMatch.border": a,
@@ -469,6 +470,14 @@ def _lum(h):
     return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
 
 
+def _blend(top, base):
+    """Flatten an #rrggbbaa color over an opaque base."""
+    t, b = top.lstrip("#"), base.lstrip("#")
+    a = int(t[6:8], 16) / 255 if len(t) == 8 else 1.0
+    mix = [round(int(t[i:i + 2], 16) * a + int(b[i:i + 2], 16) * (1 - a)) for i in (0, 2, 4)]
+    return "#" + "".join(f"{v:02x}" for v in mix)
+
+
 def ratio(a, b):
     hi, lo = sorted([_lum(a), _lum(b)], reverse=True)
     return (hi + 0.05) / (lo + 0.05)
@@ -487,8 +496,10 @@ def audit(p):
              ("divider vs title", p["divider"], p["title"]),
              ("activity icon", p["activityFg"], p["activity"]),
              ("activity inactive", p["activityInactive"], p["activity"])]
-    for k in ["keyword", "string", "number", "function", "type", "comment", "punct", "tag", "lineNo"]:
+    for k in ["keyword", "string", "number", "function", "type", "comment", "punct", "tag", "lineNo", "muted"]:
         pairs.append((k, p[k], p["bg"]))
+    pairs.append(("keyword on line hl", p["keyword"], _blend(p["lineHL"], p["bg"])))
+    pairs.append(("keyword in selection", p["keyword"], _blend(p["selection"], p["bg"])))
     pairs += [("user msg", p["userFg"], p["userBg"]), ("user placeholder", p["userPlaceholder"], p["userBg"]),
               ("status bar", p["accentFg"], p["accent"]), ("error", p["error"], p["bg"])]
     print(f"\n{p['name']}")
