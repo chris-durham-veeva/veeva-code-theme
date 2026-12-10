@@ -59,7 +59,7 @@ code --install-extension veeva-code-theme-1.7.0.vsix
 
 ```sh
 python3 build.py
-npx @vscode/vsce package --skip-license
+npx @vscode/vsce package
 code --install-extension veeva-code-theme-1.7.0.vsix
 ```
 
@@ -91,8 +91,6 @@ window after each build:
 ln -s "$PWD" ~/.vscode/extensions/cmdurham.veeva-code-theme-dev
 ```
 
-`mockups/` holds the HTML previews the palette was approved from.
-
 ## Font
 
 Themes can't set fonts. Veeva's primary typeface is Roboto, so the matching
@@ -108,3 +106,7 @@ brew install --cask font-roboto-mono
 "editor.fontWeight": "400",
 "terminal.integrated.fontFamily": "'Roboto Mono'"
 ```
+
+## License
+
+[MIT](LICENSE). The Veeva name and brand palette belong to Veeva Systems.
