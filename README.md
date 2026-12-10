@@ -17,7 +17,7 @@ Veeva name and palette belong to Veeva Systems.
 | Functions | `#93cae5` Oasis Blue · 10.1:1 | `#156690` Twilight Blue, deepened · 5.8:1 |
 | Types | `#54dddd` Caribbean Aqua · 10.9:1 | `#006d70` Teal Green, deepened · 5.6:1 |
 | Comments (italic) | `#9da6b4` Slate Gray · 7.3:1 | `#53627d` Dawn Gray · 5.7:1 |
-| Your Claude Code messages | `#54dddd` on `#0c2428` · 9.8:1 | `#005a5c` on `#d8f3f2` · 6.9:1 |
+| Your Claude Code messages | `#ffb454` on `#4a2f10` · 7.0:1 | `#005a5c` on `#d8f3f2` · 6.9:1 |
 | Status bar | Veeva Orange, indigo text | Veeva Orange, indigo text |
 
 Light mode uses orange for surfaces, not text: Veeva Orange on the cream
@@ -42,7 +42,7 @@ those to teal. Two consequences:
 
 ```sh
 npx @vscode/vsce package --allow-missing-repository --skip-license
-code --install-extension veeva-code-theme-1.5.0.vsix
+code --install-extension veeva-code-theme-1.6.0.vsix
 ```
 
 Then **Cmd+K Cmd+T** → **Veeva Code Dark** or **Veeva Code Light**. To switch

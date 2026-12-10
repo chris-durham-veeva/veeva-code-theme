@@ -46,10 +46,11 @@ DARK = {
     "added": "#00b6b9",       # Teal Green
     "modified": "#449fd7",    # Sky Blue
     "untracked": "#9eefed",
-    "userBg": "#2a1c0c",      # Claude Code user messages: Veeva Orange on amber (input.* colors)
-    "userFg": "#f7981d",
-    "userBorder": "#f7981d",
-    "userPlaceholder": "#b8843f",
+    "userBg": "#4a2f10",  # Claude Code user messages: lifted warm fill, 1.3:1 above slate
+    "userFg": "#ffb454",  # Veeva Orange, lightened; distinct from keyword orange
+    "userBorderAlpha": "",    # full-opacity input borders
+    "userBorder": "#f7981d",  # Veeva Orange, full strength
+    "userPlaceholder": "#d49a50",  # muted orange
     "brackets": ["#f7981d", "#93cae5", "#54dddd"],
     "ansi": {"black": "#1b2f54", "red": "#f2555a", "green": "#54dddd", "yellow": "#fdb913",
              "blue": "#449fd7", "magenta": "#c58fd1", "cyan": "#00b6b9", "white": "#bbbbbc",
@@ -281,7 +282,7 @@ def workbench(p):
         # Side effect: every input in VS Code (search, settings) is teal too.
         "input.background": p["userBg"],
         "input.foreground": p["userFg"],
-        "input.border": p["userBorder"] + "99",
+        "input.border": p["userBorder"] + p.get("userBorderAlpha", "99"),
         "input.placeholderForeground": p["userPlaceholder"],
         "inlineChatInput.border": p["userBorder"],
         "inputOption.activeBorder": a,

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.0
+
+Dark:
+- Claude Code user messages pop against slate: fill lifted from `#2a1c0c` to
+  `#4a2f10` (now lighter than the editor instead of level with it), text
+  lightened to `#ffb454` (7.0:1), border full-strength Veeva Orange.
+
 ## 1.5.0
 
 Dark:
