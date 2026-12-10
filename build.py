@@ -496,7 +496,8 @@ def audit(p):
     for label, fg, bg in pairs:
         r = ratio(fg, bg)
         worst = min(worst, r)
-        print(f"  {label:<20} {fg} on {bg}  {r:5.1f}:1 {'' if r >= 4.5 else '  << below 4.5'}")
+        floor = 3.0 if label.startswith("divider") else 4.5  # WCAG: 3:1 for UI lines, 4.5:1 for text
+        print(f"  {label:<20} {fg} on {bg}  {r:5.1f}:1 {'' if r >= floor else f'  << below {floor}'}")
     return worst
 
 
