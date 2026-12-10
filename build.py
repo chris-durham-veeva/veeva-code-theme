@@ -61,8 +61,12 @@ DARK = {
 LIGHT = {
     "name": "Veeva Code Light", "type": "light", "file": "veeva-code-light-color-theme.json",
     "bg": "#fdf4e8",          # Veeva Orange, tinted
-    "side": "#f8dcb4",        # Explorer / sidebar: richer orange step
-    "chrome": "#f9e7d0",      # tab strip, title bar
+    "side": "#f5c07a",        # Explorer / sidebar: deep orange step
+    "chrome": "#f9e7d0",      # tab strip
+    "title": "#f7981d",       # Veeva Orange title bar
+    "titleFg": "#1b2f54",     # 6.0:1 on Veeva Orange
+    "titleInactiveFg": "#1b2f54",
+    "listHighlight": "#723006",  # filter-match letters; keyword orange is 3.6:1 on the sidebar
     "panel": "#fdf4e8",       # terminal panel matches the editor
     "divider": "#f7981d",     # Veeva Orange section dividers
     "activity": "#1b2f54",    # Midnight Indigo activity bar
@@ -72,8 +76,8 @@ LIGHT = {
     "listSel": "#1b2f5426",   # indigo tints read on orange; orange tints vanish
     "listInactiveSel": "#1b2f541c",
     "listHover": "#1b2f5414",
-    "sideMuted": "#4a5670",   # Dawn Gray, deepened for the richer sidebar
-    "warnText": "#7d5600",
+    "sideMuted": "#3a4560",   # Dawn Gray, deepened for the deep sidebar
+    "warnText": "#5f4100",
     "widget": "#fbeedc",
     "hover": "#f3dcbd",
     "border": "#eccfaa",
@@ -103,12 +107,12 @@ LIGHT = {
     "error": "#c8202a",       # off-brand red
     "warning": "#b07800",
     "info": "#156690",
-    "added": "#006466",       # git colors deepened to clear 5:1 on the sidebar
-    "modified": "#145a80",
-    "untracked": "#006466",
-    "gitDeleted": "#a81b23",
-    "gitConflict": "#8a3c08",
-    "gitIgnored": "#555759",
+    "added": "#004f51",       # git colors deepened to clear 5:1 on the sidebar
+    "modified": "#0f4a6a",
+    "untracked": "#004f51",
+    "gitDeleted": "#8f141c",
+    "gitConflict": "#723006",
+    "gitIgnored": "#444648",
     "userBg": "#d8f3f2",
     "userFg": "#005a5c",
     "userBorder": "#00b6b9",
@@ -127,6 +131,8 @@ def with_defaults(p):
     behavior, so any palette that omits them renders as before."""
     d = {
         "chrome": p["side"], "panel": p["side"], "divider": p["border"],
+        "title": p.get("chrome", p["side"]), "titleFg": p["fg"], "titleInactiveFg": p["muted"],
+        "listHighlight": p["keyword"],
         "activity": p["side"], "activityFg": p["fg"], "activityInactive": p["muted"],
         "activityBadgeFg": p["accentFg"],
         "listSel": p["accent"] + ("33" if p["type"] == "dark" else "40"),
@@ -185,7 +191,7 @@ def workbench(p):
         "list.inactiveSelectionForeground": p["fg"],
         "list.hoverBackground": p["listHover"],
         "list.focusOutline": a + "cc",
-        "list.highlightForeground": p["keyword"],
+        "list.highlightForeground": p["listHighlight"],
         "list.errorForeground": p["gitDeleted"],
         "list.warningForeground": p["warnText"],
         "tree.indentGuidesStroke": p["border"],
@@ -338,10 +344,10 @@ def workbench(p):
         "statusBarItem.errorBackground": p["error"],
         "statusBarItem.errorForeground": "#ffffff",
 
-        "titleBar.activeBackground": p["chrome"],
-        "titleBar.activeForeground": p["fg"],
-        "titleBar.inactiveBackground": p["chrome"],
-        "titleBar.inactiveForeground": p["muted"],
+        "titleBar.activeBackground": p["title"],
+        "titleBar.activeForeground": p["titleFg"],
+        "titleBar.inactiveBackground": p["title"],
+        "titleBar.inactiveForeground": p["titleInactiveFg"],
         "titleBar.border": p["divider"],
         "menu.background": p["widget"],
         "menu.foreground": p["fg"],
@@ -474,6 +480,8 @@ def audit(p):
              ("sidebar title", p["sideMuted"], p["side"]),
              ("git added (side)", p["added"], p["side"]), ("git modified (side)", p["modified"], p["side"]),
              ("git deleted (side)", p["gitDeleted"], p["side"]), ("warning file (side)", p["warnText"], p["side"]),
+             ("filter match (side)", p["listHighlight"], p["side"]),
+             ("title bar", p["titleFg"], p["title"]),
              ("activity icon", p["activityFg"], p["activity"]),
              ("activity inactive", p["activityInactive"], p["activity"])]
     for k in ["keyword", "string", "number", "function", "type", "comment", "punct", "tag", "lineNo"]:

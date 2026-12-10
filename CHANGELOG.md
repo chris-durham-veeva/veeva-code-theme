@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0
+
+Light variant only.
+
+- Title bar is Veeva Orange (`#f7981d`) with Midnight Indigo text (6.0:1),
+  matching the status bar.
+- Sidebar deepens to `#f5c07a`. Sidebar title, git decoration, warning, and
+  filter-match colors deepened again to hold 5:1 or better on it.
+
 ## 1.1.0
 
 Light variant only; dark renders as before.

@@ -42,7 +42,7 @@ those to teal. Two consequences:
 
 ```sh
 npx @vscode/vsce package --allow-missing-repository --skip-license
-code --install-extension veeva-code-theme-1.1.0.vsix
+code --install-extension veeva-code-theme-1.2.0.vsix
 ```
 
 Then **Cmd+K Cmd+T** → **Veeva Code Dark** or **Veeva Code Light**. To switch
