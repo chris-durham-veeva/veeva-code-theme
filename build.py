@@ -68,7 +68,7 @@ LIGHT = {
     "titleInactiveFg": "#1b2f54",
     "listHighlight": "#723006",  # filter-match letters; keyword orange is 3.6:1 on the sidebar
     "panel": "#fdf4e8",       # terminal panel matches the editor
-    "divider": "#f7981d",     # Veeva Orange section dividers
+    "divider": "#db6015",     # Sunset Red section dividers; Veeva Orange vanished against the deep sidebar
     "activity": "#1b2f54",    # Midnight Indigo activity bar
     "activityFg": "#ffffff",
     "activityInactive": "#9da6b4",  # Slate Gray, 5.4:1 on indigo
@@ -482,6 +482,9 @@ def audit(p):
              ("git deleted (side)", p["gitDeleted"], p["side"]), ("warning file (side)", p["warnText"], p["side"]),
              ("filter match (side)", p["listHighlight"], p["side"]),
              ("title bar", p["titleFg"], p["title"]),
+             ("divider vs sidebar", p["divider"], p["side"]),
+             ("divider vs editor", p["divider"], p["bg"]),
+             ("divider vs title", p["divider"], p["title"]),
              ("activity icon", p["activityFg"], p["activity"]),
              ("activity inactive", p["activityInactive"], p["activity"])]
     for k in ["keyword", "string", "number", "function", "type", "comment", "punct", "tag", "lineNo"]:

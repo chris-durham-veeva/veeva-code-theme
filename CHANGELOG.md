@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0
+
+Light variant only.
+
+- Section dividers move from Veeva Orange to Sunset Red (`#db6015`). At 1px,
+  Veeva Orange disappeared against the deeper sidebar.
+
 ## 1.2.0
 
 Light variant only.
