@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Veeva Code Light — mock-up</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Roboto+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf4e8;--side:#f9e7d0;--fg:#1b2f54;--or:#f7981d;--kw:#a3480c;--st:#7d5600;--nu:#8b3f8f;--fn:#156690;--ty:#006d70;--cm:#53627d;--pu:#636669;--err:#c8202a;--line:#eccfaa}
+body{margin:0;background:#e9e4dc;font-family:Roboto,sans-serif;color:var(--fg);padding:24px}
+h1{font-weight:400;font-size:20px;margin:0 0 14px;color:var(--kw)}
+.win{display:grid;grid-template-columns:44px 220px 1fr 400px;grid-template-rows:34px 1fr 24px;height:640px;border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 6px 24px #0000001a}
+.act{grid-row:1/3;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:12px}
+.act i{width:22px;height:22px;border-radius:4px;background:#d9b98f;display:block}.act i.on{background:var(--fg);box-shadow:-11px 0 0 -9px var(--or)}
+.side{grid-row:1/3;background:var(--side);border-right:1px solid var(--line);font-size:13px;padding:8px 0}
+.side .t{font-size:11px;letter-spacing:.04em;color:var(--pu);padding:4px 14px 8px;text-transform:uppercase}
+.side div.f{padding:3px 14px 3px 24px;color:var(--fg)}.side div.sel{background:#f7981d40;outline:1px solid #db6015}
+.tabs{background:var(--side);display:flex;font-size:13px;border-bottom:1px solid var(--line)}
+.tab{padding:9px 16px;color:var(--pu);border-right:1px solid var(--line)}.tab.on{background:var(--bg);color:var(--fg);box-shadow:inset 0 3px 0 var(--or)}
+.ed{background:var(--bg);color:var(--fg);font-family:"Roboto Mono",monospace;font-size:13.5px;line-height:21px;padding:10px 0;overflow:hidden;white-space:pre}
+.ln{display:inline-block;width:44px;text-align:right;padding-right:18px;color:var(--pu)}.cur .ln{color:var(--kw);font-weight:500}
+.cur{background:#f7981d24}.k{color:var(--kw)}.s{color:var(--st)}.n{color:var(--nu)}.fn{color:var(--fn)}.ty{color:var(--ty)}.c{color:var(--cm);font-style:italic}.p{color:var(--pu)}.dec{color:var(--fn)}.tg{color:var(--fn)}.at{color:var(--ty)}
+.selx{background:#93cae59c}.caret{border-left:2px solid #db6015;margin-left:-1px}.sq{text-decoration:underline wavy var(--err);text-underline-offset:3px}
+.chat{grid-row:1/3;grid-column:4;background:var(--side);border-left:1px solid var(--line);display:flex;flex-direction:column;font-size:13.5px;line-height:1.5}
+.chat .hd{height:34px;display:flex;align-items:center;padding:0 14px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--pu);border-bottom:1px solid var(--line)}
+.msgs{flex:1;padding:12px 14px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.user{background:#d8f3f2;color:#005a5c;border:1px solid #00b6b9;border-radius:6px;padding:8px 10px}
+.user code{font-family:"Roboto Mono";font-size:12.5px}
+.agent{color:var(--fg)}.agent code{font-family:"Roboto Mono";font-size:12.5px;background:#f3dcbd;color:var(--kw);padding:1px 4px;border-radius:3px}
+.tool{font-family:"Roboto Mono";font-size:12px;color:var(--cm);border-left:2px solid #d9b98f;padding-left:8px}
+.inp{margin:10px 14px 14px;background:#d8f3f2;border:1px solid #00b6b9;border-radius:6px;padding:10px;color:#2e7778;font-size:13px}
+.sb{grid-column:1/5;background:var(--or);color:var(--fg);font-size:12px;display:flex;gap:18px;align-items:center;padding:0 10px;font-weight:500}
+.leg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px;font-size:12.5px}
+.leg div{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px}.leg b{font-family:"Roboto Mono";font-weight:500}.leg span{color:var(--pu);display:block;font-size:11.5px}
+</style></head><body>
+<h1>Veeva Code Light — mock-up</h1>
+<div class="win">
+ <div class="act"><i class="on"></i><i></i><i></i><i></i></div>
+ <div class="side"><div class="t">Explorer</div><div class="f">▾ src</div><div class="f">&nbsp;&nbsp;claims.ts</div><div class="f sel">&nbsp;&nbsp;harvest.ts</div><div class="f">&nbsp;&nbsp;linker.tsx</div><div class="f">README.md</div><div class="f">package.json</div></div>
+ <div style="grid-column:3;grid-row:1" class="tabs"><div class="tab">claims.ts</div><div class="tab on">harvest.ts</div><div class="tab">linker.tsx</div></div>
+ <div style="grid-column:3;grid-row:2" class="ed"><span class="ln">1</span><span class="k">import</span> <span class="p">{</span> VaultClient <span class="p">}</span> <span class="k">from</span> <span class="s">"@veeva/vault-sdk"</span><span class="p">;</span>
+<span class="ln">2</span>
+<span class="ln">3</span><span class="c">// Harvest approved claims and auto-link to source references</span>
+<span class="ln">4</span><span class="dec">@Retry</span><span class="p">(</span><span class="n">3</span><span class="p">)</span>
+<span class="ln">5</span><span class="k">export async function</span> <span class="fn">harvestClaims</span><span class="p">(</span>vault<span class="p">:</span> <span class="ty">VaultClient</span><span class="p">,</span> limit <span class="p">=</span> <span class="n">250</span><span class="p">):</span> <span class="ty">Promise</span><span class="p">&lt;</span><span class="ty">Claim</span><span class="p">[]&gt; {</span>
+<span class="ln">6</span>  <span class="k">const</span> docs <span class="p">=</span> <span class="k">await</span> vault<span class="p">.</span><span class="fn">query</span><span class="p">(</span><span class="s">`SELECT id, name__v FROM documents WHERE status__v = 'Approved'`</span><span class="p">);</span>
+<div class="cur"><span class="ln">7</span>  <span class="k">if</span> <span class="p">(</span>docs<span class="p">.</span>length <span class="p">===</span> <span class="n">0</span><span class="p">)</span> <span class="k">return</span> <span class="p">[];</span><span class="caret"></span></div><span class="ln">8</span>  <span class="k">return</span> docs<span class="p">.</span><span class="fn">map</span><span class="p">((</span>d<span class="p">)</span> <span class="k">=&gt;</span> <span class="p">({</span> id<span class="p">:</span> d<span class="p">.</span>id<span class="p">,</span> linked<span class="p">:</span> <span class="n">false</span><span class="p">,</span> source<span class="p">:</span> <span class="n">null</span> <span class="p">}));</span>
+<span class="ln">9</span><span class="p">}</span>
+<span class="ln">10</span>
+<span class="ln">11</span><span class="k">interface</span> <span class="ty">Claim</span> <span class="p">{</span> id<span class="p">:</span> <span class="ty">string</span><span class="p">;</span> <span class="selx">linked: boolean;</span> source<span class="p">:</span> <span class="ty">string</span> <span class="p">|</span> <span class="n">null</span><span class="p">;</span> <span class="p">}</span>
+<span class="ln">12</span>
+<span class="ln">13</span><span class="k">const</span> <span class="sq">region</span> <span class="p">=</span> <span class="s">"EU"</span><span class="p">;</span> <span class="c">// unused — error squiggle</span>
+<span class="ln">14</span><span class="k">export const</span> <span class="fn">Badge</span> <span class="p">=</span> <span class="p">()</span> <span class="k">=&gt;</span> <span class="p">&lt;</span><span class="tg">span</span> <span class="at">className</span><span class="p">=</span><span class="s">"pill"</span><span class="p">&gt;</span>MLR<span class="p">&lt;/</span><span class="tg">span</span><span class="p">&gt;;</span>
+</div>
+ <div class="chat"><div class="hd">Claude Code</div>
+  <div class="msgs">
+   <div class="user">Auto-linking in prod will collide with the EU claims workflow. Gate <code>harvestClaims</code> on region before it runs.</div>
+   <div class="tool">● Read src/harvest.ts (14 lines)</div>
+   <div class="agent">The function queries every approved document regardless of region. I'll add a <code>region</code> parameter and filter on <code>country__v</code> in the VQL so EU records never enter the linker.</div>
+   <div class="tool">● Update src/harvest.ts  +4 −1</div>
+   <div class="user">Also leave the EU custodian track untouched.</div>
+   <div class="agent">Understood. The EU path keeps its current behavior; only the US library calls the new filter.</div>
+  </div>
+  <div class="inp">Ask Claude to edit…</div></div>
+ <div class="sb"><span>⎇ main</span><span>⊗ 1 ⚠ 0</span><span style="margin-left:auto">Ln 7, Col 38</span><span>TypeScript</span></div>
+</div>
+<div class="leg">
+ <div><b style="color:#a3480c">Keywords</b><span>Veeva Orange, deepened #a3480c · 5.5:1</span></div>
+ <div><b style="color:#7d5600">Strings</b><span>Sunshine Yellow, deepened #7d5600 · 6.0:1</span></div>
+ <div><b style="color:#8b3f8f">Numbers / constants</b><span>Off-brand plum #8b3f8f · 6.0:1</span></div>
+ <div><b style="color:#156690">Functions / tags</b><span>Twilight Blue, deepened #156690 · 5.8:1</span></div>
+ <div><b style="color:#006d70">Types / attributes</b><span>Teal Green, deepened #006d70 · 5.6:1</span></div>
+ <div><b style="color:#53627d"><i>Comments</i></b><span>Dawn Gray #53627d · 5.7:1</span></div>
+ <div><b style="color:#005a5c">You (Claude Code)</b><span>#005a5c on teal #d8f3f2 · 6.9:1</span></div>
+ <div><b style="color:#1b2f54">Text / agent</b><span>Midnight Indigo #1b2f54 · 12.2:1</span></div>
+</div>
+</body></html>

@@ -1,0 +1,38 @@
+{
+  "name": "veeva-code-theme",
+  "displayName": "Veeva Code",
+  "description": "Dark and light themes built from the Veeva brand palette: orange-forward chrome, contrast-audited syntax (every token ≥ 5:1), and teal Claude Code user messages that stand apart from agent replies.",
+  "version": "1.0.0",
+  "publisher": "cmdurham",
+  "author": "Chris Durham",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "veeva",
+    "orange",
+    "dark",
+    "light",
+    "accessible",
+    "claude code"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Veeva Code Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/veeva-code-dark-color-theme.json"
+      },
+      {
+        "label": "Veeva Code Light",
+        "uiTheme": "vs",
+        "path": "./themes/veeva-code-light-color-theme.json"
+      }
+    ]
+  }
+}

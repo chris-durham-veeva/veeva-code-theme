@@ -1,0 +1,7 @@
+.vscode/**
+*.vsix
+.gitignore
+.DS_Store
+**/.DS_Store
+build.py
+mockups/**
