@@ -61,7 +61,19 @@ DARK = {
 LIGHT = {
     "name": "Veeva Code Light", "type": "light", "file": "veeva-code-light-color-theme.json",
     "bg": "#fdf4e8",          # Veeva Orange, tinted
-    "side": "#f9e7d0",        # Veeva Orange, deeper tint
+    "side": "#f8dcb4",        # Explorer / sidebar: richer orange step
+    "chrome": "#f9e7d0",      # tab strip, title bar
+    "panel": "#fdf4e8",       # terminal panel matches the editor
+    "divider": "#f7981d",     # Veeva Orange section dividers
+    "activity": "#1b2f54",    # Midnight Indigo activity bar
+    "activityFg": "#ffffff",
+    "activityInactive": "#9da6b4",  # Slate Gray, 5.4:1 on indigo
+    "activityBadgeFg": "#1b2f54",
+    "listSel": "#1b2f5426",   # indigo tints read on orange; orange tints vanish
+    "listInactiveSel": "#1b2f541c",
+    "listHover": "#1b2f5414",
+    "sideMuted": "#4a5670",   # Dawn Gray, deepened for the richer sidebar
+    "warnText": "#7d5600",
     "widget": "#fbeedc",
     "hover": "#f3dcbd",
     "border": "#eccfaa",
@@ -91,9 +103,12 @@ LIGHT = {
     "error": "#c8202a",       # off-brand red
     "warning": "#b07800",
     "info": "#156690",
-    "added": "#007a7c",
-    "modified": "#1a76a3",    # Twilight Blue
-    "untracked": "#006d70",
+    "added": "#006466",       # git colors deepened to clear 5:1 on the sidebar
+    "modified": "#145a80",
+    "untracked": "#006466",
+    "gitDeleted": "#a81b23",
+    "gitConflict": "#8a3c08",
+    "gitIgnored": "#555759",
     "userBg": "#d8f3f2",
     "userFg": "#005a5c",
     "userBorder": "#00b6b9",
@@ -107,7 +122,24 @@ LIGHT = {
 }
 
 
+def with_defaults(p):
+    """Keys added for the light rework fall back to the original single-surface
+    behavior, so any palette that omits them renders as before."""
+    d = {
+        "chrome": p["side"], "panel": p["side"], "divider": p["border"],
+        "activity": p["side"], "activityFg": p["fg"], "activityInactive": p["muted"],
+        "activityBadgeFg": p["accentFg"],
+        "listSel": p["accent"] + ("33" if p["type"] == "dark" else "40"),
+        "listInactiveSel": p["hover"],
+        "listHover": p["hover"] + ("99" if p["type"] == "dark" else ""),
+        "sideMuted": p["muted"], "warnText": p["warning"],
+        "gitDeleted": p["error"], "gitConflict": p["keyword"], "gitIgnored": p["muted"],
+    }
+    return {**d, **p}
+
+
 def workbench(p):
+    p = with_defaults(p)
     a, dark = p["accent"], p["type"] == "dark"
     c = {
         "focusBorder": a + "cc",
@@ -130,40 +162,41 @@ def workbench(p):
         "badge.background": a,
         "badge.foreground": p["accentFg"],
 
-        "activityBar.background": p["side"],
-        "activityBar.foreground": p["fg"],
-        "activityBar.inactiveForeground": p["muted"],
+        "activityBar.background": p["activity"],
+        "activityBar.foreground": p["activityFg"],
+        "activityBar.inactiveForeground": p["activityInactive"],
         "activityBar.activeBorder": a,
-        "activityBar.border": p["border"],
+        "activityBar.border": p["divider"],
         "activityBarBadge.background": a,
-        "activityBarBadge.foreground": p["accentFg"],
+        "activityBarBadge.foreground": p["activityBadgeFg"],
 
         "sideBar.background": p["side"],
         "sideBar.foreground": p["fg"],
-        "sideBar.border": p["border"],
-        "sideBarTitle.foreground": p["muted"],
+        "sideBar.border": p["divider"],
+        "sideBarTitle.foreground": p["sideMuted"],
         "sideBarSectionHeader.background": p["side"],
         "sideBarSectionHeader.foreground": p["fg"],
-        "sideBarSectionHeader.border": p["border"],
+        "sideBarSectionHeader.border": p["divider"],
+        "sideBarActivityBarTop.border": p["divider"],
 
-        "list.activeSelectionBackground": a + ("40" if not dark else "33"),
+        "list.activeSelectionBackground": p["listSel"],
         "list.activeSelectionForeground": p["fg"],
-        "list.inactiveSelectionBackground": p["hover"],
+        "list.inactiveSelectionBackground": p["listInactiveSel"],
         "list.inactiveSelectionForeground": p["fg"],
-        "list.hoverBackground": p["hover"] + ("99" if dark else ""),
+        "list.hoverBackground": p["listHover"],
         "list.focusOutline": a + "cc",
         "list.highlightForeground": p["keyword"],
-        "list.errorForeground": p["error"],
-        "list.warningForeground": p["warning"],
+        "list.errorForeground": p["gitDeleted"],
+        "list.warningForeground": p["warnText"],
         "tree.indentGuidesStroke": p["border"],
 
-        "editorGroupHeader.tabsBackground": p["side"],
-        "editorGroupHeader.tabsBorder": p["border"],
-        "editorGroup.border": p["border"],
+        "editorGroupHeader.tabsBackground": p["chrome"],
+        "editorGroupHeader.tabsBorder": p["divider"],
+        "editorGroup.border": p["divider"],
         "tab.activeBackground": p["bg"],
         "tab.activeForeground": p["fg"],
         "tab.activeBorderTop": a,
-        "tab.inactiveBackground": p["side"],
+        "tab.inactiveBackground": p["chrome"],
         "tab.inactiveForeground": p["muted"],
         "tab.border": p["border"],
         "tab.hoverBackground": p["hover"],
@@ -280,12 +313,14 @@ def workbench(p):
         "scrollbarSlider.hoverBackground": p["muted"] + "55",
         "scrollbarSlider.activeBackground": a + "88",
 
-        "panel.background": p["side"],
-        "panel.border": p["border"],
+        "panel.background": p["panel"],
+        "panel.border": p["divider"],
+        "panelSection.border": p["divider"],
+        "panelSectionHeader.border": p["divider"],
         "panelTitle.activeBorder": a,
         "panelTitle.activeForeground": p["fg"],
         "panelTitle.inactiveForeground": p["muted"],
-        "terminal.background": p["side"],
+        "terminal.background": p["panel"],
         "terminal.foreground": p["fg"],
         "terminalCursor.foreground": p["cursor"],
         "terminal.selectionBackground": p["selection"],
@@ -303,11 +338,11 @@ def workbench(p):
         "statusBarItem.errorBackground": p["error"],
         "statusBarItem.errorForeground": "#ffffff",
 
-        "titleBar.activeBackground": p["side"],
+        "titleBar.activeBackground": p["chrome"],
         "titleBar.activeForeground": p["fg"],
-        "titleBar.inactiveBackground": p["side"],
+        "titleBar.inactiveBackground": p["chrome"],
         "titleBar.inactiveForeground": p["muted"],
-        "titleBar.border": p["border"],
+        "titleBar.border": p["divider"],
         "menu.background": p["widget"],
         "menu.foreground": p["fg"],
         "menu.selectionBackground": a + "33",
@@ -327,10 +362,10 @@ def workbench(p):
 
         "gitDecoration.addedResourceForeground": p["added"],
         "gitDecoration.modifiedResourceForeground": p["modified"],
-        "gitDecoration.deletedResourceForeground": p["error"],
+        "gitDecoration.deletedResourceForeground": p["gitDeleted"],
         "gitDecoration.untrackedResourceForeground": p["untracked"],
-        "gitDecoration.ignoredResourceForeground": p["muted"],
-        "gitDecoration.conflictingResourceForeground": p["keyword"],
+        "gitDecoration.ignoredResourceForeground": p["gitIgnored"],
+        "gitDecoration.conflictingResourceForeground": p["gitConflict"],
         "diffEditor.insertedTextBackground": p["added"] + "26",
         "diffEditor.removedTextBackground": p["error"] + "26",
         "diffEditor.insertedLineBackground": p["added"] + "14",
@@ -434,7 +469,13 @@ def ratio(a, b):
 
 
 def audit(p):
-    pairs = [("text", p["fg"], p["bg"]), ("agent text / panel", p["fg"], p["side"])]
+    p = with_defaults(p)
+    pairs = [("text", p["fg"], p["bg"]), ("sidebar text", p["fg"], p["side"]),
+             ("sidebar title", p["sideMuted"], p["side"]),
+             ("git added (side)", p["added"], p["side"]), ("git modified (side)", p["modified"], p["side"]),
+             ("git deleted (side)", p["gitDeleted"], p["side"]), ("warning file (side)", p["warnText"], p["side"]),
+             ("activity icon", p["activityFg"], p["activity"]),
+             ("activity inactive", p["activityInactive"], p["activity"])]
     for k in ["keyword", "string", "number", "function", "type", "comment", "punct", "tag", "lineNo"]:
         pairs.append((k, p[k], p["bg"]))
     pairs += [("user msg", p["userFg"], p["userBg"]), ("user placeholder", p["userPlaceholder"], p["userBg"]),

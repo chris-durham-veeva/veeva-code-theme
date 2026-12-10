@@ -2,7 +2,7 @@
   "name": "veeva-code-theme",
   "displayName": "Veeva Code",
   "description": "Dark and light themes built from the Veeva brand palette: orange-forward chrome, contrast-audited syntax (every token ≥ 5:1), and teal Claude Code user messages that stand apart from agent replies.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publisher": "cmdurham",
   "author": "Chris Durham",
   "license": "UNLICENSED",
