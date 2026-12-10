@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.7.0
+
+Dark:
+- Activity bar is Midnight Indigo (`#1b2f54`), matching the light variant,
+  with white active icons and Slate Gray inactive icons (5.4:1).
+
 ## 1.6.0
 
 Dark:

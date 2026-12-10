@@ -16,6 +16,10 @@ DARK = {
     "side": "#222939",  # slate, one step lighter than the editor
     "widget": "#262e3f",  # popups and hovers
     "hover": "#2c3548",  # list hover / inactive selection
+    "activity": "#1b2f54",    # Midnight Indigo activity bar, matching light
+    "activityFg": "#ffffff",
+    "activityInactive": "#9da6b4",  # Slate Gray, 5.4:1 on indigo
+    "activityBadgeFg": "#1b2f54",
     "border": "#343d52",  # dividers
     "fg": "#e6e8eb",
     "muted": "#a0a2a6",  # Veeva Medium Gray, lifted for slate
