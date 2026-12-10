@@ -12,13 +12,13 @@ from pathlib import Path
 # hue deepened or tinted for contrast; "off-brand" is called out explicitly.
 DARK = {
     "name": "Veeva Code Dark", "type": "dark", "file": "veeva-code-dark-color-theme.json",
-    "bg": "#0f1726",          # Midnight Indigo, darkened
-    "side": "#0b1220",        # Midnight Indigo, darker
-    "widget": "#131d31",
-    "hover": "#1b2f54",       # Midnight Indigo
-    "border": "#1e2a40",
+    "bg": "#1c2230",  # Dawn Gray, darkened (slate)
+    "side": "#222939",  # slate, one step lighter than the editor
+    "widget": "#262e3f",  # popups and hovers
+    "hover": "#2c3548",  # list hover / inactive selection
+    "border": "#343d52",  # dividers
     "fg": "#e6e8eb",
-    "muted": "#898a8d",       # Veeva Medium Gray
+    "muted": "#a0a2a6",  # Veeva Medium Gray, lifted for slate
     "accent": "#f7981d",      # Veeva Orange
     "accentFg": "#0f1726",
     "cursor": "#f7981d",
@@ -33,14 +33,14 @@ DARK = {
     "attr": "#93cae5",        # Oasis Blue
     "decorator": "#6cb6e4",   # Sky Blue, lifted
     "escape": "#f07a3a",
-    "lineNo": "#898a8d",
+    "lineNo": "#898a8d",  # Veeva Medium Gray, 4.6:1
     "lineNoActive": "#f7981d",
-    "lineHL": "#1b2f5488",
-    "selection": "#1a76a373", # Twilight Blue, translucent
+    "lineHL": "#2a3245",  # current line
+    "selection": "#1a76a35c",  # Twilight Blue, translucent; keywords hold 4.9:1 inside
     "selectionHL": "#1a76a340",
     "find": "#fdb91359",
     "findHL": "#fdb91326",
-    "error": "#f2555a",       # off-brand red
+    "error": "#ff6b6b",  # off-brand red, lifted for slate
     "warning": "#fdb913",
     "info": "#6cb6e4",
     "added": "#00b6b9",       # Teal Green

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.5.0
+
+Dark:
+- Base moves from navy to slate: editor `#1c2230` (Dawn Gray, darkened),
+  sidebars one step lighter at `#222939` instead of darker.
+- Popups, hovers, dividers, and current line retuned to the slate base.
+- Secondary text lifted to `#a0a2a6`, error red to `#ff6b6b`, and selection
+  opacity lowered so orange keywords stay readable inside it.
+
 ## 1.4.0
 
 Light:

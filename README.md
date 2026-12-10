@@ -9,7 +9,7 @@ Veeva name and palette belong to Veeva Systems.
 
 | | Dark | Light |
 |---|---|---|
-| Editor background | `#0f1726` (Midnight Indigo, darkened) | `#fdf4e8` (Veeva Orange, tinted) |
+| Editor background | `#1c2230` (Dawn Gray, darkened) | `#fdf4e8` (Veeva Orange, tinted) |
 | Text | `#e6e8eb` · 14.6:1 | `#1b2f54` Midnight Indigo · 12.2:1 |
 | Keywords | `#f7981d` Veeva Orange · 8.1:1 | `#a3480c` Veeva Orange, deepened · 5.5:1 |
 | Strings | `#fdb913` Sunshine Yellow · 10.4:1 | `#7d5600` Sunshine Yellow, deepened · 6.0:1 |
@@ -42,7 +42,7 @@ those to teal. Two consequences:
 
 ```sh
 npx @vscode/vsce package --allow-missing-repository --skip-license
-code --install-extension veeva-code-theme-1.4.0.vsix
+code --install-extension veeva-code-theme-1.5.0.vsix
 ```
 
 Then **Cmd+K Cmd+T** → **Veeva Code Dark** or **Veeva Code Light**. To switch
